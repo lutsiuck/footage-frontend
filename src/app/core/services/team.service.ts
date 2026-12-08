@@ -1,7 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { ITeam, ITeamQuery } from '../../shared/models/team.model';
+import { ITeam, ITeamQuery, ITeamUpdate } from '../../shared/models/team.model';
 import { IPlayer } from '../../shared/models/user.model';
+import { toFormData } from '../utils/toFormData.util';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -17,12 +19,12 @@ export class TeamService {
     return this.http.get<ITeam>(`/teams/${teamId}`);
   }
 
-  createTeam(team: ITeam) {
-    return this.http.post<ITeam>('/teams', team);
+  createTeam(team: ITeamUpdate) {
+    return this.http.post<ITeam>('/teams', team?.logo ? toFormData(team) : team);
   }
 
   updateTeam(teamId: string, payload: any) {
-    return this.http.patch<ITeam>(`/teams/${teamId}`, payload);
+    return this.http.patch<ITeam>(`/teams/${teamId}`, payload?.logo ? toFormData(payload) : payload);
   }
 
   inviteToTeam(teamId: string, userId: string) {

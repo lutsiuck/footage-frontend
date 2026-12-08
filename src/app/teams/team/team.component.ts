@@ -3,13 +3,14 @@ import { HeaderPageComponent } from '../../shared/components/header-page/header-
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { TeamService } from '../../core/services/team.service';
 import { ActivatedRoute } from '@angular/router';
-import { ITeam } from '../../shared/models/team.model';
+import { ITeam, ITeamUpdate } from '../../shared/models/team.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY, switchMap } from 'rxjs';
 import { PlayersComponent } from './players/players.component';
 import { IPlayer, IUser } from '../../shared/models/user.model';
 import { CheckUserInTeamPipe } from '../../shared/pipes/check-user-in-team-pipe';
 import { AuthService } from '../../core/services/auth.service';
+import { SettingsComponent } from './settings/settings.component';
 
 @Component({
   selector: 'app-team',
@@ -17,7 +18,8 @@ import { AuthService } from '../../core/services/auth.service';
     CheckUserInTeamPipe,
     HeaderPageComponent,
     ButtonComponent,
-    PlayersComponent
+    PlayersComponent,
+    SettingsComponent
   ],
   templateUrl: './team.component.html',
   styleUrl: './team.component.scss',
@@ -120,6 +122,17 @@ export class TeamComponent implements OnInit {
     this.teamService.rejectToTeam(this.team()?.id!, userId)
       .pipe(
         switchMap(() => this.teamService.getTeam(this.team()?.id!)),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((res: ITeam) => this.team.set(res));
+  }
+
+  updateTeam(team: ITeamUpdate | null) {
+    if (!team?.logo) {
+      delete team?.logo;
+    }
+    this.teamService.updateTeam(this.team()?.id!, team)
+      .pipe(
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe((res: ITeam) => this.team.set(res));

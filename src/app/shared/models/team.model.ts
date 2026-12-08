@@ -10,6 +10,7 @@ export interface ITeamQuery {
 }
 
 export interface ITeam {
+  [x: string]: any;
   id?: string;
   logo_url?: string;
   name: string;
@@ -18,6 +19,10 @@ export interface ITeam {
   created_by?: string;
   created_at?: string;
   team_members?: ITeamMembers[];
+}
+
+export interface ITeamUpdate  extends Pick<ITeam, 'name' | 'city'>  {
+  logo?: File | null;
 }
 
 export interface ITeamMembers {

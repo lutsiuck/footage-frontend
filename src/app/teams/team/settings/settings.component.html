@@ -1,0 +1,40 @@
+<form class="form" [formGroup]="teamForm">
+  <div class="controls">
+    <div class="form-row">
+      <app-form-control-input
+        formControlName="name"
+        [placeholder]="'Team Name'"
+        [required]="true"
+        [label]="'Team Name'"
+        [errorMessage]="teamForm.get('name')?.invalid && (teamForm.get('name')?.touched || teamForm.get('name')?.dirty) ? 'Team name is required (min 3 characters).' : ''"
+      ></app-form-control-input>
+    </div>
+    <div class="form-row">
+      <app-form-control-input
+        formControlName="city"
+        [placeholder]="'City'"
+        [label]="'City'"
+        [required]="true"
+        [errorMessage]="teamForm.get('city')?.invalid && (teamForm.get('city')?.touched || teamForm.get('city')?.dirty) ? 'City must be at least 3 characters.' : ''"
+      ></app-form-control-input>
+    </div>
+    <app-button
+      [type]="'submit'"
+      [label]="'Update team'"
+      [classType]="'primary sm'"
+      (buttonClick)="submitForm()"
+    ></app-button>
+  </div>
+  <label class="logo">
+    <input 
+      type="file" 
+      (change)="handleLogoChange($event)"
+    >
+    @if (!team()?.logo_url && !logo_url()) {
+      <span>Upload logo</span>
+    }
+    @else {
+      <img [attr.src]="logo_url() || team()?.logo_url"  alt="">
+    }
+  </label>
+</form>

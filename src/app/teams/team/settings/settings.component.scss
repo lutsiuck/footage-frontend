@@ -1,0 +1,43 @@
+.form {
+  display: flex;
+  align-items: flex-start;
+}
+
+.controls {
+  width: 50%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 21px 0 0 21px;
+  width: 160px;
+  height: 160px;
+  border-radius: 6px;
+  border: 1px solid rgba($color: #000000, $alpha: 0.08);
+  overflow: hidden;
+
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  input {
+    display: none;
+  }
+
+  span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+  }
+}
+
+.form-row {
+  margin-bottom: 20px;
+}

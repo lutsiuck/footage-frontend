@@ -46,5 +46,11 @@
         (onReject)="rejectPlayer($event)"
       ></app-players>
     }
+    @case ('settings') {
+      <app-settings
+        [team]="team()"
+        (onUpdateTeam)="updateTeam($event)"
+      ></app-settings>
+    }
   }
 </div>
