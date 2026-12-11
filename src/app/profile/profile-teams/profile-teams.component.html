@@ -1,0 +1,49 @@
+<h2 class="title-page">My Teams</h2>
+<div class="teams">
+  @for (team of teams(); track $index) {
+    <div class="team-row">
+      <a [routerLink]="['/teams', team?.team_id]" class="team">
+        <div class="team-logo">
+          @if (team?.logo_url) {
+            <img [attr.src]="team?.logo_url"  alt="">
+          } @else {
+            <svg>
+              <use xlink:href="assets/svg/sprite.svg#emblema"></use>
+            </svg>
+          }
+        </div>
+        <div class="team-details">
+          <h3>{{team?.name}}</h3>
+          <p>{{team?.city}}</p>
+        </div>
+      </a>
+      <div class="team-actions">
+        @if (team?.status === this.membershipStatusesEnum.APPROVED) {
+          <app-button
+            [type]="'button'"
+            [classType]="'primary sm'"
+            [label]="'Unfollow'"
+            (buttonClick)="leaveTeam(team?.team_id!)"
+          >
+          </app-button>
+        } 
+        @if (team?.status === this.membershipStatusesEnum.INVITED) {
+          <app-button
+            [type]="'button'"
+            [classType]="'primary sm'"
+            [label]="'Approve'"
+            (buttonClick)="approveToTeam(team?.team_id!)"
+          >
+          </app-button>
+          <app-button
+            [type]="'button'"
+            [classType]="'delete sm'"
+            [label]="'Reject'"
+            (buttonClick)="rejectTeam(team?.team_id!)"
+          >
+          </app-button>
+        }
+      </div>
+    </div>
+  }
+</div>

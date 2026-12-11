@@ -18,6 +18,10 @@ export const routes: Routes = [
       {
         path: 'teams',
         loadChildren: () => import('../teams/teams.routes').then(m => m.routes)
+      },
+      {
+        path: 'profile',
+        loadChildren: () => import('../profile/profile.routes').then(m => m.routes)
       }
     ]
   }
